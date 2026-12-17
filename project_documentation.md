@@ -1,116 +1,82 @@
-# Last-Mile Delivery Performance & Operational Optimisation
+# Last-Mile Delivery Performance Analysis
 
-## 1. Business Problem
+## About the Project
 
-Last-mile delivery operations need to balance delivery speed, order demand and operational capacity.
+I analysed 100,000 delivery records across six Indian cities to understand where delivery delays occur and what patterns are associated with them.
 
-This project analyses delivery and dark-store data to identify factors associated with delivery delays, evaluate operational performance across locations and uncover opportunities to improve delivery efficiency.
+I also used dark-store data to compare delivery performance across locations and examine whether factors such as distance, traffic and store capacity could help explain the differences.
 
-## 2. Dataset Overview
+## Data Used
 
-The analysis uses two datasets:
-
-| Dataset | Records | Purpose |
+| Dataset | Records | Details |
 |---|---:|---|
-| Last-Mile Deliveries | 100,000 | Order-level delivery performance |
-| Dark-Store Locations | 36 | Store capacity and operational details |
+| Last-Mile Deliveries | 100,000 | Order details, delivery times, distance, traffic, weather and vehicle type |
+| Dark-Store Locations | 36 | Store locations, rider count, storage capacity and packing time |
 
-**Data coverage:** January – June 2026  
-**Cities covered:** Mumbai, Bengaluru, Delhi NCR, Pune, Hyderabad and Chennai.
+The data covers January to June 2026 across Mumbai, Bengaluru, Delhi NCR, Pune, Hyderabad and Chennai.
 
-The datasets were connected using `dark_store_id` to compare delivery performance with dark-store operational attributes.
+## Data Preparation
 
-## 3. Data Preparation
+- Inspected both datasets in Excel for missing values, duplicates and inconsistent entries.
+- Checked delivery delay calculations against actual and promised delivery times.
+- Imported the datasets into PostgreSQL.
+- Joined deliveries with dark-store information using `dark_store_id`.
+- Checked record counts and unmatched store references.
 
-Initial data inspection and validation were performed using Microsoft Excel and PostgreSQL.
+## What I Found
 
-- Checked missing values and duplicate identifiers.
-- Validated delivery timestamps and numeric ranges.
-- Verified delivery delay calculations against promised and actual delivery times.
-- Imported both datasets into PostgreSQL.
-- Validated record counts and store relationships.
-- Confirmed no unmatched delivery records or city mismatches.
+### Overall Performance
 
-## 4. Overall Delivery Performance
+Out of 100,000 orders, 77.77% were delivered on time or early. However, 22.23% experienced delays, including 6.75% severe delays.
 
-| Metric | Result |
-|---|---:|
-| Total Orders | 100,000 |
-| Average Delivery Time | 10.11 minutes |
-| Average Delivery Delay | -3.64 minutes |
-| Average Customer Rating | 4.77 / 5 |
-| On-Time / Early Deliveries | 77.77% |
-| Minor Delays | 15.49% |
-| Severe Delays | 6.75% |
+Average delivery time was 10.11 minutes, and average delivery delay was -3.64 minutes (deliveries were early on average).
 
-**Key observation:** Although most deliveries were completed on time or early, 22.23% experienced delays, including 6.75% classified as severe.
+### Distance and Traffic
 
-## 5. Key Business Insights
+This was one of the clearest patterns in the analysis.
 
-### 5.1 Distance and Traffic
+Long-distance deliveries under high traffic had an 82.90% severe-delay rate. The rate was 52.55% for long-distance deliveries under medium traffic.
 
-Delivery distance and traffic congestion showed a strong relationship with severe delays.
+Short-distance deliveries had no severe delays across the three traffic categories.
 
-- Short-distance deliveries recorded no severe delays across traffic categories.
-- Long-distance deliveries under medium traffic had a 52.55% severe-delay rate.
-- Long-distance deliveries under high traffic recorded an 82.90% severe-delay rate.
+### Peak Hours
 
-**Insight:** Longer routes under congested conditions represent a particularly high-risk delivery segment.
+Morning and evening peak periods had severe-delay rates of around 10%, compared with 4.36% during other hours.
 
-### 5.2 Peak-Hour Performance
+The evening period also had the highest order volume, with 22,784 orders.
 
-| Time Period | Orders | Severe Delay Rate |
-|---|---:|---:|
-| Morning Peak (08:00–10:00) | 18,940 | 10.12% |
-| Evening Peak (18:00–21:00) | 22,784 | 10.06% |
-| Other Hours | 58,276 | 4.36% |
+### City and Store Performance
 
-**Insight:** Peak periods had approximately 2.3 times the severe-delay rate of other hours, highlighting the need to review operational capacity during busy periods.
+Mumbai had the highest city-level severe-delay rate at 8.69%, while Chennai had the lowest at 5.62%.
 
-### 5.3 City and Dark-Store Performance
+At store level, all five Mumbai stores were among the six stores with the highest severe-delay rates. Lower Parel (DS-110) recorded the highest rate at 9.39%.
 
-- Mumbai recorded the highest city-level severe-delay rate at 8.69%.
-- Chennai recorded the lowest at 5.62%.
-- All five Mumbai dark stores ranked among the six stores with the highest severe-delay rates.
-- DS-110 (Lower Parel) recorded the highest store-level rate at 9.39%.
-- DS-119 (Gachibowli) recorded the lowest at 5.06%.
+### Weather and Surge
 
-**Insight:** Delivery performance varies across locations, making city and store-level monitoring important.
+Monsoon Heavy Rain had a severe-delay rate of 23.42%. Fog/Smog also showed a higher rate than clear weather.
 
-### 5.4 Weather and Surge Conditions
+An interesting data pattern was that every high-surge order occurred during Monsoon Heavy Rain. This means the separate effects of weather and surge cannot be established from this dataset.
 
-- Monsoon Heavy Rain recorded a 23.42% severe-delay rate.
-- Fog/Smog recorded a 12.97% severe-delay rate.
-- High-surge orders also recorded a 23.42% severe-delay rate.
+## What Could Be Improved
 
-**Data limitation:** All high-surge orders occurred during Monsoon Heavy Rain. Their individual effects cannot be separated using the available data.
+Based on these findings, I would focus on:
 
-## 6. Business Recommendations
+- Reviewing long-distance routes that operate under heavy traffic.
+- Checking rider availability and order allocation during peak hours.
+- Investigating why Mumbai stores have higher severe-delay rates.
+- Monitoring delivery performance more closely during heavy rain and poor visibility.
 
-Based on the observed patterns, potential operational improvements include:
+These are recommendations from the analysis, not changes implemented in a live operation.
 
-| Opportunity | Suggested Action | KPI to Monitor |
-|---|---|---|
-| High-risk delivery routes | Review long-distance routes under heavy congestion | Severe Delay Rate |
-| Peak-hour operations | Review rider availability and order allocation during peak periods | Peak-Hour Delay Rate |
-| Store-level performance | Investigate operational differences across high-delay stores | Store-wise Severe Delay Rate |
-| Adverse weather | Introduce additional monitoring during heavy rain and poor visibility | Weather-wise Delay Rate |
+## Tools
 
-These are proposed actions based on the analysis, not implemented operational changes.
+- Excel
+- PostgreSQL / pgAdmin
+- GitHub
 
-## 7. Tools & Limitations
+## Limitations
 
-**Tools Used**
-- Microsoft Excel – Initial data inspection and validation.
-- PostgreSQL / pgAdmin – Data import, joins and analytical queries.
-- GitHub – Project documentation and version control.
-
-**Limitations**
-- The dataset covers a six-month period.
-- Rider workload is estimated using total orders and listed active riders, not actual shift-level allocation.
-- The analysis identifies associations, not proven causes of delivery delays.
-- High surge and monsoon heavy rain overlap completely in the available data.
-
----
-
-*Project status: Analysis completed; dashboard development and final presentation are the next stages.*
+- The analysis covers six months of data.
+- Available rider counts do not show actual rider availability during individual shifts.
+- The results show relationships between variables, not proof of what caused a delay.
+- Weather and high-surge conditions overlap in this dataset.
