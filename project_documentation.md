@@ -27,6 +27,7 @@ No obvious spelling inconsistencies were identified during the initial filter in
 | Delivery partner experience (months) | 1 | 36 |
 | Order hour | 0 | 23 |
 | Implied speed (km/h) | 3.2 | 21.9 |
+
 No immediately invalid ranges identified during the initial inspection.
 - Unique customer zones: 540.
 
@@ -48,11 +49,20 @@ The dataset includes hub location, storage capacity, active rider count, EV char
 - City mismatches: 0.
 
 ## 3. Data Cleaning & Preparation
-- Handle missing and duplicate records where necessary.
+### PostgreSQL Data Import & Validation
+- [x] Imported both datasets into PostgreSQL.
+- [x] Validated record counts.
+- [x] Checked dark_store_id relationships using a LEFT JOIN.
+- [x] Confirmed no unmatched delivery records.
+- [x] Confirmed zero city mismatches.
+- [ ] Complete further data-quality checks.
+- [ ] Prepare the analysis dataset.
+- [ ] - Handle missing and duplicate records where necessary.
 - Correct data types and inconsistent values.
 - Create required calculated fields.
 - Join delivery data with dark-store data.
 - Validate the prepared dataset.
+- Imported both datasets into PostgreSQL.
 
 ## 4. Delivery Performance Analysis
 - Total deliveries and delivery completion rate.
@@ -87,4 +97,6 @@ The dataset includes hub location, storage capacity, active rider count, EV char
 - Clearly mention assumptions and any simulated analysis.
 
 ## 10. Tools Used
-Record only the tools actually used during the work.
+- Microsoft Excel — initial dataset inspection and validation.
+- PostgreSQL / pgAdmin — data import and relational validation.
+- GitHub — project documentation and version control.
