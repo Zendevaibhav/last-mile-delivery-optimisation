@@ -4,12 +4,48 @@
 Last-mile delivery operations need to balance timely deliveries, order volumes and hub capacity. This analysis uses delivery and dark-store data to evaluate delivery performance, identify patterns behind delays, compare operational performance across hubs and locations, and recommend data-driven improvements.
 
 ## 2. Dataset Understanding
-- Understand both datasets and their purpose.
-- Check number of records, columns and data types.
-- Understand what each column represents.
-- Identify missing values, duplicates and inconsistent records.
-- Check date range and data coverage.
-- Understand the relationship between the datasets.
+- ### Delivery Dataset Overview
+- Records: 100,000
+- Columns: 21
+- Date coverage: 1 January 2026 – 30 June 2026
+- Unique identifier: `order_id`
+- Hub reference: `dark_store_id`
+- Timestamp validation: Excel recognises `order_timestamp` as a valid date-time value.
+
+- ### Categorical Data Overview
+- Cities covered: 6
+- Weather categories: 7
+- Vehicle types: 4
+- Delay categories: 3
+No obvious spelling inconsistencies were identified during the initial filter inspection.
+
+### Additional Numeric Column Checks
+| Column | Minimum | Maximum |
+|---|---:|---:|
+| Order surge multiplier | 1 | 1.8 |
+| Traffic congestion index | 1 | 10 |
+| Delivery partner experience (months) | 1 | 36 |
+| Order hour | 0 | 23 |
+| Implied speed (km/h) | 3.2 | 21.9 |
+No immediately invalid ranges identified during the initial inspection.
+- Unique customer zones: 540.
+
+- ### Dark Store Dataset Overview
+- Records: 36
+- Columns: 10
+- Cities covered: 6
+- Missing values: None found.
+- Duplicate dark store IDs: None found.
+- Numeric fields inspected for minimum and maximum values.
+The dataset includes hub location, storage capacity, active rider count, EV charging infrastructure, average packing time and service radius.
+
+- Imported both datasets into PostgreSQL.
+- Delivery records: 100,000.
+- Dark-store records: 36.
+- Validated the relationship using a LEFT JOIN on dark_store_id.
+- Checked for unmatched delivery records.
+- Compared city values between both datasets.
+- City mismatches: 0.
 
 ## 3. Data Cleaning & Preparation
 - Handle missing and duplicate records where necessary.
