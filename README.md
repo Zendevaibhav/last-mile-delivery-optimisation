@@ -31,6 +31,8 @@ Last-mile delivery operations need to maintain timely deliveries while managing 
 
 ## Power BI Dashboard
 
+**Explore the dashboard:** [Download Power BI Dashboard (.pbix)](Last_mile_delivery_Dashboard.pbix)
+
 The dashboard is organised into two pages:
 
 ### **Page 1 – Delivery Performance Overview**
