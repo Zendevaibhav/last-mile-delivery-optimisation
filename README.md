@@ -22,7 +22,7 @@ Last-mile delivery operations need to maintain timely deliveries while managing 
 
 ## Key Findings
 
-- **22.23%** of orders were delivered late, while **6.75%** had severe delays.
+- **22.24%** of orders were delivered late, while **6.75%** had severe delays.
 - Long-distance orders under high traffic had an **82.90% severe-delay rate**.
 - Morning and evening peak periods had higher severe-delay rates than other hours.
 - Heavy rain had a **23.42% severe-delay rate**.
@@ -37,9 +37,13 @@ The dashboard is organised into two pages:
 
 Provides an overview of delivery KPIs and analyses severe-delay patterns by order hour, distance, traffic, city, dark-store location and weather condition. It helps identify where delivery delays are concentrated and which operational conditions and locations may need further investigation.
 
-### **Page 2 – Weekly Performance Tracker**
+![Delivery Performance Overview](screenshots/last_min_delivery-dash1.png)
+
+### **Page 2 – Weekly Delivery Performance**
 
 Tracks delivery performance across years, months and weeks using order volume, late and severe-delay rates, and average delivery time. It allows users to examine performance over different periods and identify changes in weekly delivery trends.
+
+![Weekly Delivery Performance](screenshots/last_min_delivery-dash2.png)
 
 ## Tools Used
 
